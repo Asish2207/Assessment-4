@@ -30,7 +30,7 @@ public class TestCases extends Base{
 	     hobj.Category();
 	     hobj.srchpdt();
 	     hobj.selectProduct();
-	     hobj.addCart();
+	     
 	     hobj.viewCart();
 	     Thread.sleep(2000);
 	 }

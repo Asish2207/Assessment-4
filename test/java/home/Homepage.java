@@ -3,37 +3,65 @@ package home;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import java.time.Duration;
 
 public class Homepage {
-	WebDriver driver;
-	
-	public Homepage(WebDriver driver) {
-		this.driver=driver;
-	}
-	 public void Category() throws InterruptedException {
-	        WebElement elment = driver.findElement(By.linkText("Laptops"));
+    WebDriver driver;
+    WebDriverWait wait;
 
-	        elment.click();
-	        Thread.sleep(2000);
-	    }
-	    public void srchpdt() {
-	        WebElement pdt=driver.findElement(By.linkText("Laptops"));
-	        pdt.click();
-	    }
-	    public void selectProduct() {
-	        WebElement laptop=driver.findElement(By.linkText("Sony vaio i5"));
-	        laptop.click();
-	    }
-	    public void addCart() throws InterruptedException {
-	        WebElement addcart=driver.findElement(By.linkText("Add to cart"));
-	        addcart.click();
-	        Thread.sleep(2000);
-	        driver.switchTo().alert().accept();
-	    }
-	    public void viewCart() {
-	        WebElement crt=driver.findElement(By.linkText("Cart"));
-	        crt.click();
-	    }
+    public Homepage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
 
-	}
+    
+    public void Category() {
+        WebElement laptopsLink = wait.until(
+            ExpectedConditions.elementToBeClickable(By.linkText("Laptops"))
+        );
+        laptopsLink.click();
+        System.out.println("✅ Clicked on Laptops category");
+    }
+
+ 
+    public void srchpdt() {
+        WebElement product = wait.until(
+            ExpectedConditions.elementToBeClickable(By.linkText("Sony vaio i5"))
+        );
+        product.click();
+     
+    }
+
+    public void selectProduct() {
+      
+        WebElement addCartBtn = wait.until(
+            ExpectedConditions.elementToBeClickable(
+                By.xpath("//button[text()='Add to cart' or normalize-space()='Add to cart']")
+            )
+        );
+        addCartBtn.click();
+      
+
+
+        wait.until(ExpectedConditions.alertIsPresent());
+        driver.switchTo().alert().accept();
+        
+    }
+
+   
+    public void viewCart() {
+        WebElement cartLink = wait.until(
+            ExpectedConditions.elementToBeClickable(By.linkText("Cart"))
+        );
+        cartLink.click();
+        
+    }
+
+
+		// TODO Auto-generated method stub
 		
+	}
+
+
